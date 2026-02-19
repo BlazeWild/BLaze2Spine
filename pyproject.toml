@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "blaze2cap"
+name = "blaze2spine"
 version = "0.1.0"
 description = "Real-Time 3D Motion Prediction from 2D/3D Pose Landmarks"
 readme = "README.md"
@@ -53,10 +53,10 @@ Repository = "https://github.com/BlazeWild/BLaze2Spine.git"
 Issues = "https://github.com/BlazeWild/BLaze2Spine/issues"
 
 [tool.setuptools]
-packages = ["blaze2cap", "blaze2cap.data", "blaze2cap.modules", "blaze2cap.modeling", "blaze2cap.utils", "tools", "test"]
+packages = ["blaze2spine", "blaze2spine.data", "blaze2spine.modules", "blaze2spine.modeling", "blaze2spine.utils", "tools", "test"]
 
 [tool.setuptools.package-data]
-blaze2cap = ["dataset/**/*"]
+blaze2spine = ["dataset/**/*"]
 
 [tool.black]
 line-length = 100

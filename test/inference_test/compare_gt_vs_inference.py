@@ -16,16 +16,16 @@ from pathlib import Path
 
 # --- ENVIRONMENT SETUP ---
 current_dir = os.path.dirname(os.path.abspath(__file__))
-blaze2cap_root = os.path.dirname(os.path.dirname(current_dir))
-if blaze2cap_root not in sys.path:
-    sys.path.insert(0, blaze2cap_root)
+blaze2spine_root = os.path.dirname(os.path.dirname(current_dir))
+if blaze2spine_root not in sys.path:
+    sys.path.insert(0, blaze2spine_root)
 
-from blaze2cap.modules.models_posonly_angle import MotionTransformer
-from blaze2cap.modules.pose_processing_posonly_angle import process_blazepose_frames
-from blaze2cap.utils.skeleton_config import get_totalcapture_skeleton
+from blaze2spine.modules.models_posonly_angle import MotionTransformer
+from blaze2spine.modules.pose_processing_posonly_angle import process_blazepose_frames
+from blaze2spine.utils.skeleton_config import get_totalcapture_skeleton
 
-INPUT_FILE = "/home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Cap/blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/blazepose_final/S4/rom3/cam1/blazepose_S4_rom3_cam1_seg0_s1_o0.npy"
-CHECKPOINT_FILE = "/home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Cap/checkpoints/canonical_temporal_model.pth"
+INPUT_FILE = "/home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Spine/blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/blazepose_final/S4/rom3/cam1/blazepose_S4_rom3_cam1_seg0_s1_o0.npy"
+CHECKPOINT_FILE = "/home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Spine/checkpoints/canonical_temporal_model.pth"
 
 WINDOW_SIZE = 64
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")

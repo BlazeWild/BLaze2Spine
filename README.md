@@ -1,4 +1,4 @@
-# Blaze2Cap
+# Blaze2Spine
 
 **Real-Time 3D Motion Prediction from MediaPipe BlazePose to TotalCapture Skeleton**
 
@@ -8,7 +8,7 @@ Transform BlazePose keypoints into smooth, accurate 3D skeletal motion using tem
 
 ## 🎯 Overview
 
-Blaze2Cap is a PyTorch-based motion prediction system that converts MediaPipe BlazePose landmarks into full 3D skeletal motion with 22 joints (TotalCapture format). Unlike traditional position-based approaches that suffer from spine jitter, this system predicts **pose rotations** using a temporal transformer, resulting in significantly smoother and more natural motion.
+Blaze2Spine is a PyTorch-based motion prediction system that converts MediaPipe BlazePose landmarks into full 3D skeletal motion with 22 joints (TotalCapture format). Unlike traditional position-based approaches that suffer from spine jitter, this system predicts **pose rotations** using a temporal transformer, resulting in significantly smoother and more natural motion.
 
 **Core Approach:**
 - **Position-Based (MediaPipe)** → **Rotation-Based (Temporal Transformer)** - Eliminates spine jitter inherent in position-only methods
@@ -46,7 +46,7 @@ The extracted BlazePose data is then **preprocessed and ready to use**, with can
 pip install huggingface-hub
 
 # Download the preprocessed dataset
-huggingface-cli download Blazewild/Totalcap-blazepose --repo-type dataset --local-dir blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset
+huggingface-cli download Blazewild/Totalcap-blazepose --repo-type dataset --local-dir blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset
 ```
 
 **Required folders:**
@@ -55,7 +55,7 @@ huggingface-cli download Blazewild/Totalcap-blazepose --repo-type dataset --loca
 
 **Data Format:**
 
-All data is preprocessed with canonical alignment (centered on hip midpoint, rotated to canonical frame). See `blaze2cap/data/dataset_structure.md` for detailed information on:
+All data is preprocessed with canonical alignment (centered on hip midpoint, rotated to canonical frame). See `blaze2spine/data/dataset_structure.md` for detailed information on:
 - Feature representation (14 channels per joint)
 - Canonical transformation details
 - File naming conventions
@@ -97,14 +97,14 @@ https://huggingface.co/datasets/Blazewild/Totalcap-blazepose/tree/main
 pip install huggingface-hub
 
 # Download only the required folders (blazepose_final and gt_final)
-huggingface-cli download Blazewild/Totalcap-blazepose blazepose_final --repo-type dataset --local-dir blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset
-huggingface-cli download Blazewild/Totalcap-blazepose gt_final --repo-type dataset --local-dir blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset
+huggingface-cli download Blazewild/Totalcap-blazepose blazepose_final --repo-type dataset --local-dir blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset
+huggingface-cli download Blazewild/Totalcap-blazepose gt_final --repo-type dataset --local-dir blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset
 ```
 
 **Expected structure:**
 
 ```
-blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/
+blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/
 ├── blazepose_final/     # Input: Canonical BlazePose features (27 joints × 14 features)
 │   ├── S1/
 │   ├── S2/
@@ -122,7 +122,7 @@ blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/
 
 **Dataset Documentation:**
 
-See `blaze2cap/data/dataset_structure.md` for complete details on preprocessing, feature representation, and data format.
+See `blaze2spine/data/dataset_structure.md` for complete details on preprocessing, feature representation, and data format.
 
 ### Pretrained Model
 
@@ -225,8 +225,8 @@ Edit `tools/train.py` to modify these settings.
 ## 📁 Project Structure
 
 ```
-Blaze2Cap/
-├── blaze2cap/
+Blaze2Spine/
+├── blaze2spine/
 │   ├── __init__.py              # Package exports
 │   ├── data/
 │   │   ├── data_loader.py       # PoseSequenceDataset
@@ -307,8 +307,8 @@ conda activate your_env
 
 Verify dataset path and regenerate mapping:
 ```bash
-ls -la blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/
-python blaze2cap/data/generate_json.py
+ls -la blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/
+python blaze2spine/data/generate_json.py
 ```
 
 ---
@@ -318,9 +318,9 @@ python blaze2cap/data/generate_json.py
 If you use this code in your research, please cite:
 
 ```bibtex
-@software{blaze2cap2026,
+@software{blaze2spine2026,
   author = {BlazeWild},
-  title = {Blaze2Cap: Real-Time 3D Motion Prediction from Pose Landmarks},
+  title = {Blaze2Spine: Real-Time 3D Motion Prediction from Pose Landmarks},
   year = {2026},
   url = {https://github.com/BlazeWild/BLaze2Spine}
 }

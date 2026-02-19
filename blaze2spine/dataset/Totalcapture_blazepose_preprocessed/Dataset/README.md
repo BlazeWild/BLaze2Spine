@@ -15,12 +15,12 @@ The complete dataset (6.89GB, 10,328 files) is hosted on Hugging Face:
 pip install huggingface-hub
 
 # 2. Navigate to the project root
-cd /path/to/Blaze2Cap
+cd /path/to/Blaze2Spine
 
 # 3. Download the dataset directly to this location
 huggingface-cli download Blazewild/Totalcap-blazepose \
   --repo-type dataset \
-  --local-dir blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset
+  --local-dir blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset
 ```
 
 ### Method 2: Using Python API
@@ -32,7 +32,7 @@ from huggingface_hub import snapshot_download
 snapshot_download(
     repo_id="Blazewild/Totalcap-blazepose",
     repo_type="dataset",
-    local_dir="blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset"
+    local_dir="blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset"
 )
 ```
 
@@ -43,7 +43,7 @@ snapshot_download(
    - `blaze_augmented/` (Input data)
    - `gt_augmented/` (Ground truth)
    - `dataset_map.json` (Train/test split)
-3. Place them in this directory (`blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/`)
+3. Place them in this directory (`blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/`)
 
 ## 📁 Expected Directory Structure
 
@@ -114,8 +114,8 @@ Dataset/
 If `dataset_map.json` is missing or you want to regenerate it:
 
 ```bash
-cd /path/to/Blaze2Cap
-python blaze2cap/data/generate_json.py
+cd /path/to/Blaze2Spine
+python blaze2spine/data/generate_json.py
 ```
 
 This will scan the dataset and create the train/test split mapping.
@@ -126,7 +126,7 @@ Check that the dataset is properly installed:
 
 ```bash
 # Check directory structure
-ls -la blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/
+ls -la blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/
 
 # Should show:
 # - blaze_augmented/
@@ -136,7 +136,7 @@ ls -la blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/
 # Check sample counts
 python -c "
 import json
-with open('blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset/dataset_map.json') as f:
+with open('blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset/dataset_map.json') as f:
     data = json.load(f)
     print(f'Train samples: {len(data[\"train\"])}')
     print(f'Test samples: {len(data[\"test\"])}')
@@ -169,4 +169,4 @@ Total samples: 4843
 
 If you encounter any issues downloading or using the dataset:
 1. Check the Hugging Face dataset page: https://huggingface.co/datasets/Blazewild/Totalcap-blazepose
-2. Open an issue on GitHub: https://github.com/BlazeWild/Blaze2Cap/issues
+2. Open an issue on GitHub: https://github.com/BlazeWild/Blaze2Spine/issues

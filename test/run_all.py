@@ -1,10 +1,10 @@
 """
 Run All Tests
 =============
-Execute all test modules for Blaze2Cap.
+Execute all test modules for Blaze2Spine.
 
 Usage:
-    cd Blaze2Cap_full
+    cd Blaze2Spine_full
     python -m test.run_all
 """
 

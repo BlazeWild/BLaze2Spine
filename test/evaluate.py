@@ -4,7 +4,7 @@ Evaluate Trained Model
 Load a trained checkpoint and evaluate on the test set.
 
 Usage:
-    cd Blaze2Cap_full
+    cd Blaze2Spine_full
     python -m test.evaluate --checkpoint ./checkpoints/best_model.pth
 """
 
@@ -20,7 +20,7 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from blaze2cap import (
+from blaze2spine import (
     MotionTransformer,
     PoseSequenceDataset,
     load_checkpoint,
@@ -29,7 +29,7 @@ from blaze2cap import (
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Evaluate Blaze2Cap Model")
+    parser = argparse.ArgumentParser(description="Evaluate Blaze2Spine Model")
     parser.add_argument("--checkpoint", type=str, required=True,
                         help="Path to checkpoint file (.pth)")
     parser.add_argument("--data_root", type=str, default="./training_dataset_both_in_out",

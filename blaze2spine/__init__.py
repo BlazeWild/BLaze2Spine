@@ -1,8 +1,8 @@
-"""Blaze2Cap: BlazePose to Motion Capture"""
+"""Blaze2Spine: BlazePose to Motion Capture"""
 
 __version__ = "0.1.0"
 
-from blaze2cap.modules.models import (
+from blaze2spine.modules.models import (
     MotionTransformer,
     TemporalTransfomerEncoder,
     TransformerBlock,
@@ -13,13 +13,13 @@ from blaze2cap.modules.models import (
     QuickGELU
 )
 
-from blaze2cap.modules.data_loader import PoseSequenceDataset
-from blaze2cap.modeling.loss import MotionLoss
-from blaze2cap.modeling.eval_motion import MotionEvaluator, evaluate_motion
+from blaze2spine.modules.data_loader import PoseSequenceDataset
+from blaze2spine.modeling.loss import MotionLoss
+from blaze2spine.modeling.eval_motion import MotionEvaluator, evaluate_motion
 
-from blaze2cap.utils.checkpoint import save_checkpoint, load_checkpoint, auto_resume
-from blaze2cap.utils.logging_ import setup_logging
-from blaze2cap.utils.train_utils import (
+from blaze2spine.utils.checkpoint import save_checkpoint, load_checkpoint, auto_resume
+from blaze2spine.utils.logging_ import setup_logging
+from blaze2spine.utils.train_utils import (
     CudaPreFetcher,
     set_random_seed,
     Timer,

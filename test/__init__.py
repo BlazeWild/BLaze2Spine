@@ -1,4 +1,4 @@
 # -*- coding: utf-8 -*-
-"""Blaze2Cap Test Suite"""
+"""Blaze2Spine Test Suite"""
 
 __all__ = []

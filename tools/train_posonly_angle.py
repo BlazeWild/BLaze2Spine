@@ -16,11 +16,11 @@ from torch.amp import GradScaler, autocast
 from torchinfo import summary
 from tqdm import tqdm
 
-from blaze2cap.modules.models_posonly_angle import MotionTransformer
-from blaze2cap.modules.data_loader_posonly_angle import PoseSequenceDataset
-from blaze2cap.modeling.loss_posonly_angle import MotionLoss
-from blaze2cap.utils.logging_ import setup_logging
-from blaze2cap.utils.train_utils import set_random_seed, Timer
+from blaze2spine.modules.models_posonly_angle import MotionTransformer
+from blaze2spine.modules.data_loader_posonly_angle import PoseSequenceDataset
+from blaze2spine.modeling.loss_posonly_angle import MotionLoss
+from blaze2spine.utils.logging_ import setup_logging
+from blaze2spine.utils.train_utils import set_random_seed, Timer
 
 torch.set_float32_matmul_precision('high') 
 torch.backends.cuda.matmul.allow_tf32 = True
@@ -29,7 +29,7 @@ torch.backends.cudnn.benchmark = True
 
 CONFIG = {
     "experiment_name": "canonical_rotation_27joints",
-    "data_root": os.path.join(PROJECT_ROOT, "blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
+    "data_root": os.path.join(PROJECT_ROOT, "blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
     "save_dir": os.path.join(PROJECT_ROOT, "checkpoints"),
     "log_dir": os.path.join(PROJECT_ROOT, "logs"),
     

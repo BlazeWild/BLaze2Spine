@@ -4,7 +4,7 @@ Test Data Loader
 Validates the PoseSequenceDataset and data loading pipeline.
 
 Usage:
-    cd Blaze2Cap_full
+    cd Blaze2Spine_full
     python -m test.test_dataloader
 """
 
@@ -19,7 +19,7 @@ import torch
 from torch.utils.data import DataLoader
 import numpy as np
 
-from blaze2cap import PoseSequenceDataset
+from blaze2spine import PoseSequenceDataset
 
 
 def test_dataset_loading(data_root="./training_dataset_both_in_out", window_size=64):
@@ -37,7 +37,7 @@ def test_dataset_loading(data_root="./training_dataset_both_in_out", window_size
     json_path = os.path.join(data_root, "dataset_map.json")
     if not os.path.exists(json_path):
         print(f"[SKIP] dataset_map.json not found at {json_path}")
-        print("Run: python -m blaze2cap.data.generate_json")
+        print("Run: python -m blaze2spine.data.generate_json")
         return None
     
     # Load dataset

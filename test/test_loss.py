@@ -4,7 +4,7 @@ Test Loss Functions
 Validates the MotionCorrectionLoss and its components.
 
 Usage:
-    cd Blaze2Cap_full
+    cd Blaze2Spine_full
     python -m test.test_loss
 """
 
@@ -16,7 +16,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
 import torch
-from blaze2cap.modeling.loss import MotionCorrectionLoss
+from blaze2spine.modeling.loss import MotionCorrectionLoss
 
 def test_loss_forward():
     """Test basic loss forward pass."""

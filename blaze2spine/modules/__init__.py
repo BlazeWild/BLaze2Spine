@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Blaze2Cap Neural Network Modules"""
+"""Blaze2Spine Neural Network Modules"""
 
-from blaze2cap.modules.models import (
+from blaze2spine.modules.models import (
     MotionTransformer,
     TemporalTransfomerEncoder,
     TransformerBlock,
@@ -14,9 +14,9 @@ from blaze2cap.modules.models import (
 
 )
 
-from blaze2cap.modules.data_loader import PoseSequenceDataset, process_blazepose_frames
-# from blaze2cap.modules.data_loader_posonly import PoseSequenceDataset, process_blazepose_frames
-# from blaze2cap.modules.data_loader_posonly_angle import PoseSequenceDataset, process_blazepose_frames
+from blaze2spine.modules.data_loader import PoseSequenceDataset, process_blazepose_frames
+# from blaze2spine.modules.data_loader_posonly import PoseSequenceDataset, process_blazepose_frames
+# from blaze2spine.modules.data_loader_posonly_angle import PoseSequenceDataset, process_blazepose_frames
 
 __all__ = [
     "MotionTransformer",

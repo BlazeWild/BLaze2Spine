@@ -14,12 +14,12 @@ from tqdm import tqdm
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
-from blaze2cap.modules.models import MotionTransformer
-from blaze2cap.modules.data_loader import PoseSequenceDataset
-from blaze2cap.modeling.loss import MotionLoss
-from blaze2cap.utils.logging_ import setup_logging
-from blaze2cap.utils.train_utils import set_random_seed
-from blaze2cap.modeling.eval_motion import evaluate_motion
+from blaze2spine.modules.models import MotionTransformer
+from blaze2spine.modules.data_loader import PoseSequenceDataset
+from blaze2spine.modeling.loss import MotionLoss
+from blaze2spine.utils.logging_ import setup_logging
+from blaze2spine.utils.train_utils import set_random_seed
+from blaze2spine.modeling.eval_motion import evaluate_motion
 
 torch.set_float32_matmul_precision('high') 
 torch.backends.cuda.matmul.allow_tf32 = True
@@ -28,7 +28,7 @@ torch.backends.cudnn.benchmark = True
 
 CONFIG = {
     "experiment_name": "canonical_rotation_28joints_deep",
-    "data_root": os.path.join(PROJECT_ROOT, "blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
+    "data_root": os.path.join(PROJECT_ROOT, "blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
     "save_dir": os.path.join(PROJECT_ROOT, "checkpoints"),
     "log_dir": os.path.join(PROJECT_ROOT, "logs"),
     

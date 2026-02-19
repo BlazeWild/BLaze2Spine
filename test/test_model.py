@@ -21,15 +21,15 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
 # Import Modules
-from blaze2cap.modules.models_posonly_angle import MotionTransformer
-from blaze2cap.modules.data_loader_posonly_angle import PoseSequenceDataset
-from blaze2cap.modeling.loss_posonly_angle import MotionLoss
-from blaze2cap.utils.train_utils import set_random_seed
+from blaze2spine.modules.models_posonly_angle import MotionTransformer
+from blaze2spine.modules.data_loader_posonly_angle import PoseSequenceDataset
+from blaze2spine.modeling.loss_posonly_angle import MotionLoss
+from blaze2spine.utils.train_utils import set_random_seed
 
 # --- CONFIGURATION ---
 CONFIG = {
     # Data & Checkpoint
-    "data_root": os.path.join(PROJECT_ROOT, "blaze2cap/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
+    "data_root": os.path.join(PROJECT_ROOT, "blaze2spine/dataset/Totalcapture_blazepose_preprocessed/Dataset"),
     "checkpoint_path": os.path.join(PROJECT_ROOT, "checkpoints/checkpoint_epoch150.pth"),
     
     # Model Hyperparameters (Must match training)
