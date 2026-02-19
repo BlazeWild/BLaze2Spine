@@ -1,0 +1,40 @@
+# Dataset files
+blazepose_final/
+gt_final/
+
+# Model checkpoints
+*.pth
+*.ckpt
+*.pt
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter
+*.ipynb_checkpoints
+
+checkpoints/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*~

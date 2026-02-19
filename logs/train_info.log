@@ -1,0 +1,252 @@
+[02/07 14:43:00][INFO] logging_.py:83: Logging configured. Debug logs: ./logs/train_debug.log
+[02/07 14:43:00][INFO] train.py:290: Starting experiment: motion_transformer_RTX4090 on cuda
+[02/07 14:43:00][INFO] train.py:291: PyTorch version: 2.6.0+cu124
+[02/07 14:43:00][INFO] train.py:292: CUDA available: True
+[02/07 14:43:00][INFO] train.py:294: GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+[02/07 14:43:00][INFO] train.py:297: Initializing Datasets...
+[02/07 14:43:00][INFO] train.py:323: Train batches: 173, Val batches: 130
+[02/07 14:43:00][INFO] train.py:340: Model: 2,258,308 total params, 2,258,308 trainable
+[02/07 14:43:02][INFO] checkpoint.py:30: Auto-resuming from latest checkpoint: ./checkpoints/checkpoint_epoch28.pth
+[02/07 14:43:02][INFO] checkpoint.py:83: Loading checkpoint from ./checkpoints/checkpoint_epoch28.pth....
+[02/07 14:43:02][INFO] checkpoint.py:98: Model weights loaded successfully.
+[02/07 14:43:02][INFO] checkpoint.py:112: Optimizer state loaded.
+[02/07 14:43:02][INFO] checkpoint.py:115: Scheduler state loaded.
+[02/07 14:43:02][INFO] train.py:378: Resumed from epoch 29
+[02/07 14:43:02][INFO] train.py:389: --- Epoch 30/100 ---
+[02/07 14:44:14][INFO] logging_.py:83: Logging configured. Debug logs: ./logs/train_debug.log
+[02/07 14:44:14][INFO] train.py:290: Starting experiment: motion_transformer_RTX4090 on cuda
+[02/07 14:44:14][INFO] train.py:291: PyTorch version: 2.6.0+cu124
+[02/07 14:44:14][INFO] train.py:292: CUDA available: True
+[02/07 14:44:14][INFO] train.py:294: GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+[02/07 14:44:14][INFO] train.py:297: Initializing Datasets...
+[02/07 14:44:14][INFO] train.py:323: Train batches: 158, Val batches: 118
+[02/07 14:44:15][INFO] train.py:340: Model: 2,258,308 total params, 2,258,308 trainable
+[02/07 14:44:16][INFO] checkpoint.py:30: Auto-resuming from latest checkpoint: ./checkpoints/checkpoint_epoch28.pth
+[02/07 14:44:16][INFO] checkpoint.py:83: Loading checkpoint from ./checkpoints/checkpoint_epoch28.pth....
+[02/07 14:44:16][INFO] checkpoint.py:98: Model weights loaded successfully.
+[02/07 14:44:16][INFO] checkpoint.py:112: Optimizer state loaded.
+[02/07 14:44:16][INFO] checkpoint.py:115: Scheduler state loaded.
+[02/07 14:44:16][INFO] train.py:378: Resumed from epoch 29
+[02/07 14:44:16][INFO] train.py:389: --- Epoch 30/100 ---
+[02/11 13:51:40][INFO] logging_.py:83: Logging configured. Debug logs: ./logs/train_debug.log
+[02/11 13:51:40][INFO] train.py:291: Starting experiment: motion_transformer_RTX4090 on cuda
+[02/11 13:51:40][INFO] train.py:292: PyTorch version: 2.6.0+cu124
+[02/11 13:51:40][INFO] train.py:295: GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+[02/11 13:51:40][INFO] train.py:296: TF32 Enabled: True
+[02/11 13:51:40][INFO] train.py:297: CUDNN Benchmark: False
+[02/11 13:51:40][INFO] train.py:300: Initializing Datasets...
+[02/11 13:51:43][INFO] train.py:326: Train batches: 43, Val batches: 238
+[02/11 13:51:43][INFO] train.py:345: Model Summary: 
+====================================================================================================
+Layer (type:depth-idx)                             Output Shape              Param #
+====================================================================================================
+MotionTransformer                                  [32, 64, 2, 6]            --
+├─Linear: 1-1                                      [32, 64, 512]             249,344
+├─PositionalEncoding: 1-2                          [32, 64, 512]             --
+├─Dropout: 1-3                                     [32, 64, 512]             --
+├─TemporalTransfomerEncoder: 1-4                   [32, 64, 512]             --
+│    └─ModuleList: 2-1                             --                        --
+│    │    └─TransformerBlock: 3-1                  [32, 64, 512]             1,577,984
+│    │    └─TransformerBlock: 3-2                  [32, 64, 512]             1,577,984
+│    │    └─TransformerBlock: 3-3                  [32, 64, 512]             1,577,984
+│    │    └─TransformerBlock: 3-4                  [32, 64, 512]             1,577,984
+│    └─LayerNorm: 2-2                              [32, 64, 512]             --
+│    │    └─LayerNorm: 3-5                         [32, 64, 512]             1,024
+├─Linear: 1-5                                      [32, 64, 9]               4,617
+├─Linear: 1-6                                      [32, 64, 120]             61,560
+====================================================================================================
+Total params: 6,628,481
+Trainable params: 6,628,481
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 77.63
+====================================================================================================
+Input size (MB): 3.98
+Forward/backward pass size (MB): 153.11
+Params size (MB): 9.70
+Estimated Total Size (MB): 166.79
+====================================================================================================
+[02/11 13:51:45][INFO] train.py:369: Static Skeleton (TotalCapture) loaded successfully.
+[02/11 13:51:45][INFO] checkpoint.py:30: Auto-resuming from latest checkpoint: ./checkpoints/milestone_epoch25.pth
+[02/11 13:51:45][INFO] checkpoint.py:83: Loading checkpoint from ./checkpoints/milestone_epoch25.pth....
+[02/11 13:51:45][WARNING] checkpoint.py:100: Strict load failed. Trying robust load .... Error: Error(s) in loading state_dict for MotionTransformer:
+	size mismatch for input_projection.weight: copying a param with shape torch.Size([256, 486]) from checkpoint, the shape in current model is torch.Size([512, 486]).
+	size mismatch for input_projection.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for pos_encoder.pe: copying a param with shape torch.Size([1, 512, 256]) from checkpoint, the shape in current model is torch.Size([1, 512, 512]).
+	size mismatch for encoder.layers.0.norm1.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.0.norm1.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.0.attn.attn.in_proj_weight: copying a param with shape torch.Size([768, 256]) from checkpoint, the shape in current model is torch.Size([1536, 512]).
+	size mismatch for encoder.layers.0.attn.attn.in_proj_bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for encoder.layers.0.attn.attn.out_proj.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.0.attn.attn.out_proj.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.0.norm2.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.0.norm2.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.0.mlp.w_1.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.0.mlp.w_2.weight: copying a param with shape torch.Size([256, 512]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.0.mlp.w_2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.norm1.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.norm1.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.attn.attn.in_proj_weight: copying a param with shape torch.Size([768, 256]) from checkpoint, the shape in current model is torch.Size([1536, 512]).
+	size mismatch for encoder.layers.1.attn.attn.in_proj_bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for encoder.layers.1.attn.attn.out_proj.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.1.attn.attn.out_proj.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.norm2.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.norm2.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.1.mlp.w_1.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.1.mlp.w_2.weight: copying a param with shape torch.Size([256, 512]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.1.mlp.w_2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.norm1.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.norm1.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.attn.attn.in_proj_weight: copying a param with shape torch.Size([768, 256]) from checkpoint, the shape in current model is torch.Size([1536, 512]).
+	size mismatch for encoder.layers.2.attn.attn.in_proj_bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for encoder.layers.2.attn.attn.out_proj.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.2.attn.attn.out_proj.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.norm2.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.norm2.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.2.mlp.w_1.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.2.mlp.w_2.weight: copying a param with shape torch.Size([256, 512]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.2.mlp.w_2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.norm1.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.norm1.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.attn.attn.in_proj_weight: copying a param with shape torch.Size([768, 256]) from checkpoint, the shape in current model is torch.Size([1536, 512]).
+	size mismatch for encoder.layers.3.attn.attn.in_proj_bias: copying a param with shape torch.Size([768]) from checkpoint, the shape in current model is torch.Size([1536]).
+	size mismatch for encoder.layers.3.attn.attn.out_proj.weight: copying a param with shape torch.Size([256, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.3.attn.attn.out_proj.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.norm2.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.norm2.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.layers.3.mlp.w_1.weight: copying a param with shape torch.Size([512, 256]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.3.mlp.w_2.weight: copying a param with shape torch.Size([256, 512]) from checkpoint, the shape in current model is torch.Size([512, 512]).
+	size mismatch for encoder.layers.3.mlp.w_2.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.norm_final.layer_norm.weight: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for encoder.norm_final.layer_norm.bias: copying a param with shape torch.Size([256]) from checkpoint, the shape in current model is torch.Size([512]).
+	size mismatch for head_root.weight: copying a param with shape torch.Size([9, 256]) from checkpoint, the shape in current model is torch.Size([9, 512]).
+	size mismatch for head_body.weight: copying a param with shape torch.Size([120, 256]) from checkpoint, the shape in current model is torch.Size([120, 512]).
+[02/11 13:51:45][INFO] checkpoint.py:105: Loaded 6/57 layers
+[02/11 13:51:45][INFO] checkpoint.py:112: Optimizer state loaded.
+[02/11 13:51:45][INFO] checkpoint.py:115: Scheduler state loaded.
+[02/11 13:51:45][INFO] train.py:396: Resumed from epoch 26
+[02/11 13:51:45][INFO] train.py:407: --- Epoch 27/150 ---
+[02/11 19:33:49][INFO] logging_.py:83: Logging configured. Debug logs: /home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Cap/logs/train_debug.log
+[02/11 19:33:49][INFO] train_posonly.py:193: 🚀 Starting Canonical Training on cuda
+[02/11 19:33:49][INFO] train_posonly.py:196: Initializing Datasets...
+[02/11 19:36:28][INFO] logging_.py:83: Logging configured. Debug logs: /home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Cap/logs/train_debug.log
+[02/11 19:36:28][INFO] train_posonly.py:193: 🚀 Starting Canonical Training on cuda
+[02/11 19:36:28][INFO] train_posonly.py:196: Initializing Datasets...
+[02/11 19:36:28][INFO] train_posonly.py:231: Train Batches: 43 | Val Batches: 30
+[02/11 19:36:28][INFO] train_posonly.py:248: Model Summary:
+===============================================================================================
+Layer (type:depth-idx)                        Output Shape              Param #
+===============================================================================================
+MotionTransformer                             [32, 64, 20, 3]           --
+├─Linear: 1-1                                 [32, 64, 512]             78,336
+├─PositionalEncoding: 1-2                     [32, 64, 512]             --
+├─Dropout: 1-3                                [32, 64, 512]             --
+├─ModuleList: 1-4                             --                        --
+│    └─TransformerBlock: 2-1                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-1                    [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-2          [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-3                    [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-4                  [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-5                      [32, 64, 512]             --
+│    └─TransformerBlock: 2-2                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-6                    [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-7          [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-8                    [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-9                  [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-10                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-3                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-11                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-12         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-13                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-14                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-15                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-4                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-16                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-17         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-18                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-19                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-20                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-5                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-21                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-22         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-23                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-24                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-25                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-6                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-26                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-27         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-28                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-29                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-30                     [32, 64, 512]             --
+├─LayerNorm: 1-5                              [32, 64, 512]             --
+│    └─LayerNorm: 2-7                         [32, 64, 512]             1,024
+├─Sequential: 1-6                             [32, 64, 60]              --
+│    └─Linear: 2-8                            [32, 64, 256]             131,328
+│    └─GELU: 2-9                              [32, 64, 256]             --
+│    └─Linear: 2-10                           [32, 64, 60]              15,420
+===============================================================================================
+Total params: 12,842,812
+Trainable params: 12,842,812
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 209.25
+===============================================================================================
+Input size (MB): 1.25
+Forward/backward pass size (MB): 273.61
+Params size (MB): 26.16
+Estimated Total Size (MB): 301.01
+===============================================================================================
+[02/11 19:36:29][INFO] train_posonly.py:277: --- Epoch 1/150 ---
+[02/11 19:38:34][INFO] logging_.py:83: Logging configured. Debug logs: /home/blaze/Documents/Windows_Backup/Ashok/_AI/_COMPUTER_VISION/____RESEARCH/___MOTION_T_LIGHTNING/Blaze2Cap/logs/train_debug.log
+[02/11 19:38:34][INFO] train_posonly.py:193: 🚀 Starting Canonical Training on cuda
+[02/11 19:38:34][INFO] train_posonly.py:196: Initializing Datasets...
+[02/11 19:38:34][INFO] train_posonly.py:231: Train Batches: 43 | Val Batches: 30
+[02/11 19:38:35][INFO] train_posonly.py:248: Model Summary:
+===============================================================================================
+Layer (type:depth-idx)                        Output Shape              Param #
+===============================================================================================
+MotionTransformer                             [32, 64, 20, 3]           --
+├─Linear: 1-1                                 [32, 64, 512]             78,336
+├─PositionalEncoding: 1-2                     [32, 64, 512]             --
+├─Dropout: 1-3                                [32, 64, 512]             --
+├─ModuleList: 1-4                             --                        --
+│    └─TransformerBlock: 2-1                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-1                    [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-2          [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-3                    [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-4                  [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-5                      [32, 64, 512]             --
+│    └─TransformerBlock: 2-2                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-6                    [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-7          [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-8                    [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-9                  [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-10                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-3                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-11                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-12         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-13                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-14                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-15                     [32, 64, 512]             --
+│    └─TransformerBlock: 2-4                  [32, 64, 512]             --
+│    │    └─LayerNorm: 3-16                   [32, 64, 512]             1,024
+│    │    └─CausalSelfAttention: 3-17         [32, 64, 512]             1,050,624
+│    │    └─LayerNorm: 3-18                   [32, 64, 512]             1,024
+│    │    └─FeedForward: 3-19                 [32, 64, 512]             1,050,112
+│    │    └─Dropout: 3-20                     [32, 64, 512]             --
+├─LayerNorm: 1-5                              [32, 64, 512]             --
+│    └─LayerNorm: 2-5                         [32, 64, 512]             1,024
+├─Sequential: 1-6                             [32, 64, 60]              --
+│    └─Linear: 2-6                            [32, 64, 256]             131,328
+│    └─GELU: 2-7                              [32, 64, 256]             --
+│    └─Linear: 2-8                            [32, 64, 60]              15,420
+===============================================================================================
+Total params: 8,637,244
+Trainable params: 8,637,244
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 141.91
+===============================================================================================
+Input size (MB): 1.25
+Forward/backward pass size (MB): 189.73
+Params size (MB): 17.74
+Estimated Total Size (MB): 208.71
+===============================================================================================
+[02/11 19:38:36][INFO] train_posonly.py:277: --- Epoch 1/150 ---
